@@ -21,6 +21,7 @@
     ./modules/hardware/gpu.nix
     ./modules/hardware/sensors.nix
     ./modules/hardware/storage.nix
+    ./modules/hardware/bluetooth.nix
 
     # Desktop environment & multimedia
     ./modules/desktop/hyprland.nix
