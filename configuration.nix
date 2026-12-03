@@ -19,6 +19,7 @@
     # Physical machine & device drivers
     ./modules/hardware/boot.nix
     ./modules/hardware/gpu.nix
+    ./modules/hardware/gpu-debug.nix # Temporary AMDGPU hang debug specialisation (comment out to remove)
     ./modules/hardware/sensors.nix
     ./modules/hardware/storage.nix
     ./modules/hardware/bluetooth.nix
