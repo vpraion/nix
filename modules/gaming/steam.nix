@@ -31,7 +31,31 @@
   };
 
   # Feral Interactive GameMode daemon for dynamic CPU governor and process renice during gameplay.
-  programs.gamemode.enable = true;
+  programs.gamemode = {
+    enable = true;
+    settings = {
+      general = {
+        desiredgov = "performance"; # Set cpu performance at launch
+        defaultgov = "powersave"; # Restore cpu powersave on exit
+      };
+      cpu = {
+        pin_cores = "no";
+        park_cores = "no"; # Keep the 2nd CCD awake
+      };
+    };
+  };
+
+  services.ananicy = {
+    enable = true;
+    package = pkgs.ananicy-cpp;
+    rulesProvider = pkgs.ananicy-rules-cachyos;
+    extraCgroups = [{ cgroup = "cpu1"; CPUQuota = 1; }];
+    extraRules = [
+      { name = "SocialClubHelper.exe"; type = "BG_CPUIO"; cgroup = "cpu1"; }
+    ];
+  };
+  systemd.services.ananicy-cpp.serviceConfig.Delegate = true;
+
 
   # Performance overlay & Gamescope QAM integration (provides mangoapp).
   environment.systemPackages = with pkgs; [

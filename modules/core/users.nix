@@ -14,6 +14,7 @@
       "networkmanager" # Network management without root
       "docker"         # Docker daemon socket access
       "media"          # Shared media pool (/srv/media) access
+      "gamemode"       # Gamemode group to play around with processes
     ];
 
     # Desktop GUI packages installed into the user profile.
