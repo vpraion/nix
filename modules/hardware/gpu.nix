@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   # Dual-GPU PCIe Slot Priority & Boot Ordering:
@@ -17,4 +17,11 @@
   };
 
   programs.corectrl.enable = true;
+  users.users.vini.extraGroups = [ "corectrl" ];
+
+  # Expose Gamescope's Vulkan WSI implicit layer system-wide (/run/opengl-driver/share/vulkan/implicit_layer.d)
+  # so HDR10 (VK_COLOR_SPACE_HDR10_ST2084_EXT) works on X11/XWayland inside gamescope-session.
+  hardware.graphics.extraPackages = with pkgs; [
+    gamescope-wsi
+  ];
 }

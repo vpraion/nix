@@ -46,9 +46,13 @@ export STEAM_GAMESCOPE_NIS_SUPPORTED=1
 export STEAM_GAMESCOPE_FANCY_SCALING_SUPPORT=1
 export STEAM_GAMESCOPE_DYNAMIC_REFRESH_IN_STEAM_SUPPORTED=0
 export ENABLE_GAMESCOPE_WSI=1
+export DXVK_HDR=1
+export PROTON_ENABLE_HDR=1
 
 # XWayland isolation & Steam runtime tuning
-export STEAM_MULTIPLE_XWAYLANDS=1
+# Disabled STEAM_MULTIPLE_XWAYLANDS=1 / --xwayland-count 2 so games share the primary XWayland display
+# (avoids :2 socket connection issues for isolated network namespaces like PengVIn).
+# export STEAM_MULTIPLE_XWAYLANDS=1
 export STEAM_LAUNCH_WRAPPER_SCOPE=1
 export STEAM_ENABLE_VOLUME_HANDLER=1
 export SRT_URLOPEN_PREFER_STEAM=1
@@ -99,7 +103,7 @@ exec "$GAMESCOPE_BIN" \
   -w "$TV_WIDTH" -h "$TV_HEIGHT" \
   -W "$TV_WIDTH" -H "$TV_HEIGHT" -r "$TV_REFRESH" \
   --generate-drm-mode fixed \
-  --xwayland-count 2 \
+  --xwayland-count 1 \
   --default-touch-mode 4 \
   --hide-cursor-delay 3000 \
   --max-scale 2 \
