@@ -58,5 +58,6 @@
     yazi
     go
     ouch
+    gcc
   ];
 }
