@@ -15,4 +15,6 @@
     wants = [ "dev-dri-primary\\x2dgpu.device" ];
     after = [ "dev-dri-primary\\x2dgpu.device" ];
   };
+
+  programs.corectrl.enable = true;
 }

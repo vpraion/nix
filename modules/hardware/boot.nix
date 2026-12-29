@@ -30,5 +30,6 @@
   boot.kernelParams = [
     "drm.edid_firmware=DP-2:edid/LC49G95.bin"
     "acpi_enforce_resources=lax"
+    "amdgpu.ppfeaturemask=0xffffffff"
   ];
 }

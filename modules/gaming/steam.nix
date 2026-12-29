@@ -49,10 +49,6 @@
     enable = true;
     package = pkgs.ananicy-cpp;
     rulesProvider = pkgs.ananicy-rules-cachyos;
-    extraCgroups = [{ cgroup = "cpu1"; CPUQuota = 1; }];
-    extraRules = [
-      { name = "SocialClubHelper.exe"; type = "BG_CPUIO"; cgroup = "cpu1"; }
-    ];
   };
   systemd.services.ananicy-cpp.serviceConfig.Delegate = true;
 
